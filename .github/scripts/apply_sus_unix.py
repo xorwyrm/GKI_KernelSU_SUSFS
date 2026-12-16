@@ -222,10 +222,11 @@ static void susfs_sus_unix_init(void)
 #ifdef CONFIG_PROC_FS
 	susfs_sus_unix_proc = proc_create("susfs_unix", 0600, NULL,
 					  &susfs_sus_unix_proc_ops);
-	if (!susfs_sus_unix_proc)
+	if (!susfs_sus_unix_proc) {
 		SUSFS_LOGE("failed to create /proc/susfs_unix\n");
-	else
+	} else {
 		SUSFS_LOGI("sus_unix: armed (connect hook, /proc/susfs_unix)\n");
+	}
 #endif
 }
 
