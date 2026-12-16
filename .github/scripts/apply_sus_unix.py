@@ -247,16 +247,10 @@ def main():
         sys.exit("usage: apply_sus_unix.py <kernel/common>")
     tree = Path(sys.argv[1])
 
-    # net/socket.c: include header and reject hidden abstract AF_UNIX connect()s
+    # net/socket.c: reject hidden abstract AF_UNIX connect()s. Keep the
+    # declaration block-local and avoid adding any include so genksyms CRCs of
+    # the existing net/socket.c exports stay identical to the stock tree.
     patch_file(tree / "net/socket.c", [
-        (
-            "#include <linux/net.h>\n",
-            "#include <linux/net.h>\n"
-            "#ifdef CONFIG_KSU_SUSFS\n"
-            "#include <linux/susfs.h>\n"
-            "#endif\n",
-            "net/socket.c include",
-        ),
         (
             "\tsock = sock_from_file(file);\n"
             "\tif (!sock) {\n"
@@ -273,9 +267,12 @@ def main():
             "\t}\n"
             "\n"
             "#ifdef CONFIG_KSU_SUSFS\n"
-            "\tif (susfs_sus_unix_should_hide(sock, (const struct sockaddr *)address, addrlen)) {\n"
-            "\t\terr = -ECONNREFUSED;\n"
-            "\t\tgoto out;\n"
+            "\t{\n"
+            "\t\textern bool susfs_sus_unix_should_hide(struct socket *sock, const struct sockaddr *addr, int addrlen);\n"
+            "\t\tif (susfs_sus_unix_should_hide(sock, (const struct sockaddr *)address, addrlen)) {\n"
+            "\t\t\terr = -ECONNREFUSED;\n"
+            "\t\t\tgoto out;\n"
+            "\t\t}\n"
             "\t}\n"
             "#endif\n"
             "\n"
