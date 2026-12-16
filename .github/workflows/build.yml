@@ -301,6 +301,12 @@ jobs:
         run: |
           python3 "${{ github.workspace }}/.github/scripts/apply_sus_unix.py" "${{ github.workspace }}/kernel/common"
 
+      - name: Apply custom SELinux query spoof patch
+        if: contains(inputs.feature_set, 'SUSFS') || inputs.feature_set == 'All'
+        shell: bash
+        run: |
+          python3 "${{ github.workspace }}/.github/scripts/apply_selinux_query_spoof.py" "${{ github.workspace }}/kernel/common"
+
       - name: Baseband Guard
         if: (contains(inputs.feature_set, 'BBG') || inputs.feature_set == 'All')
         uses: ./.github/actions/bbg
