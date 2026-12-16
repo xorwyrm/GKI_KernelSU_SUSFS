@@ -250,12 +250,12 @@ jobs:
           # still apply and whether the KMI holds. Preceded by two ksud clippy
           # fixes (f5643b0a, 098be426).
           PIN_KERNELSU="64b69190d1afabf23262391cb55149ce078904ff"
-          # BakaSU: official main tip (7b65bde0, 2026-11-16). Still tracks latest
+          # BakaSU: official main tip (963810b7, 2026-12-15), includes SUSFS selinux hide hooks.
           # despite the fa12ffd fake_state
           # removal - the 5 older branches (12-5.10/13-5.10/13-5.15/14-5.15/
           # 14-6.1) fs patches reference `fake_state` and will fail to link with
           # latest BakaSU; 6.6/6.12/6.18 are unaffected. Watch those 5 families.
-          PIN_BAKASU="ee6f4c6d95aceb355856382e933b796e32df47d1"
+          PIN_BAKASU="963810b7a14406599ced98b8d64107921b01a951"
           # SukiSU-Ultra: builtin tip (4bec532d, 2026-11-16); defines fake_state
           # itself and calls the susfs_def.h no_su API -> OK on tips. Note the
           # repo's default branch (main, b8bd4b6c) is used only for SUSFS-off

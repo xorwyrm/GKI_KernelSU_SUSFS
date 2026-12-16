@@ -295,6 +295,12 @@ jobs:
           sublevel: ${{ steps.extract.outputs.sublevel }}
           root_flavor: ${{ inputs.root_flavor }}
 
+      - name: Apply custom sus_unix patch
+        if: contains(inputs.feature_set, 'SUSFS') || inputs.feature_set == 'All'
+        shell: bash
+        run: |
+          python3 "${{ github.workspace }}/.github/scripts/apply_sus_unix.py" "${{ github.workspace }}/kernel/common"
+
       - name: Baseband Guard
         if: (contains(inputs.feature_set, 'BBG') || inputs.feature_set == 'All')
         uses: ./.github/actions/bbg
